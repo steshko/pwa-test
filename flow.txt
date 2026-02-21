@@ -1,0 +1,6 @@
+browser.subscribe(yourPublicVapidKey) → browser sends to push service → push service returns a unique subscription object
+
+React app → POST /subscribe → your Express server saves subscription object
+
+Send Notification:
+Express server → sends to subscription.endpoint (the push service URL) → push service → user's device

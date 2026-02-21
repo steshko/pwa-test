@@ -5,7 +5,15 @@ import {VitePWA} from "vite-plugin-pwa";
 // https://vite.dev/config/
 export default defineConfig({
     plugins: [react(), VitePWA({
-        registerType: 'autoUpdate', manifest: {
+        registerType: 'autoUpdate',
+        strategies: 'injectManifest',
+        srcDir: 'src',
+        filename: 'sw.ts',
+        devOptions: {
+            enabled: true,
+            type: 'module'
+        },
+        manifest: {
             name: 'Test PWA',
             short_name: 'PWA',
             start_url: '/',

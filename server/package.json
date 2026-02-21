@@ -4,7 +4,8 @@
   "scripts": {
     "dev": "ts-node src/index.ts",
     "build": "tsc",
-    "start": "node dist/index.js"
+    "start": "node dist/index.js",
+    "generate-vapid": "ts-node src/generateVapidKeys.ts"
   },
   "devDependencies": {
     "@types/cors": "^2.8.19",
@@ -16,6 +17,8 @@
   },
   "dependencies": {
     "cors": "^2.8.6",
-    "express": "^5.2.1"
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "web-push": "^3.6.7"
   }
 }
