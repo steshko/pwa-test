@@ -4,7 +4,7 @@ import cors from 'cors'
 import webpush from 'web-push'
 
 const app = express()
-const PORT = 3000
+const PORT = 80
 
 webpush.setVapidDetails(
     `mailto:${process.env.VAPID_MAIL_TO!}`, // email is required for VAPID to contact you if something goes wrong
@@ -45,6 +45,6 @@ app.post('/subscribe', (req, res) => {
     res.json({ status: 'subscribed' })
 })
 
-app.listen(PORT, () => {
-    console.log(`Server running on http://localhost:${PORT}`)
+app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Server running on ${PORT}`)
 })

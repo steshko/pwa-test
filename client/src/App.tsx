@@ -2,10 +2,17 @@ import { useState } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import './App.css'
+import {subscribeToPush} from "./utils/subscribeToPush.ts";
 
 function App() {
   const [count, setCount] = useState(0)
 
+  async function handleEnableNotifications() {
+      const permission = await Notification.requestPermission()
+      if (permission === 'granted') {
+          await subscribeToPush()
+      }
+  }
   return (
     <>
       <div>
@@ -20,6 +27,9 @@ function App() {
       <div className="card">
         <button onClick={() => setCount((count) => count + 1)}>
           count is {count}
+        </button>
+        <button onClick={handleEnableNotifications}>
+            Allow Notifications
         </button>
         <p>
           Edit <code>src/App.jsx</code> and save to test HMR
